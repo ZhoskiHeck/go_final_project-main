@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  todo-scheduler:
+    build: .
+    ports:
+      - "7540:7540"
+    environment:
+      - TODO_PORT=7540
+      - TODO_DBFILE=/data/scheduler.db
+      - TODO_PASSWORD=${TODO_PASSWORD}  # Можно задать в .env файле
+    volumes:
+      - ./data:/data  # Для сохранения базы данных между запусками
+    restart: unless-stopped
